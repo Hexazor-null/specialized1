@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Creative Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { margin: 0; overflow-x: hidden; }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .content { position: relative; z-index: 10; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+    <div id="canvas-container"></div>
+    
+    <div class="content">
+        <nav class="fixed w-full z-50 glass">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div class="text-2xl font-bold text-white">Creative3D</div>
+                <div class="hidden md:flex gap-8 text-white">
+                    <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+                    <a href="#work" class="hover:text-cyan-400 transition">Work</a>
+                    <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+                </div>
+                <a href="https://wa.me/6281234567890" class="px-6 py-2 bg-cyan-500 text-white rounded-full font-semibold hover:bg-cyan-600 transition">
+                    Hire Me
+                </a>
+            </div>
+        </nav>
+
+        <section id="home" class="min-h-screen flex items-center justify-center px-6">
+            <div class="max-w-4xl text-center space-y-6 text-white">
+                <div class="text-6xl md:text-8xl font-bold mb-4 float-animation">
+                    <span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                        Creative Developer
+                    </span>
+                </div>
+                <p class="text-2xl text-gray-300">
+                    Crafting immersive digital experiences with code, design, and 3D artistry
+                </p>
+                <div class="flex gap-4 justify-center pt-8">
+                    <a href="#work" class="px-8 py-4 bg-cyan-500 text-white rounded-full font-semibold hover:bg-cyan-600 transition transform hover:scale-105">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 glass text-white rounded-full font-semibold hover:bg-white/20 transition">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-white mb-16">Featured Work</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <div class="glass rounded-3xl overflow-hidden group cursor-pointer">
+                        <div class="h-64 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="3D Immersive Design"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Immersive 3D Experience</h3>
+                            <p class="text-gray-300 mb-4">Interactive WebGL visualization with real-time particle effects</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-cyan-500/30 rounded-full text-sm font-medium border border-cyan-500/30">Three.js</span>
+                                <span class="px-3 py-1 bg-purple-500/30 rounded-full text-sm font-medium border border-purple-500/30">WebGL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl overflow-hidden group cursor-pointer">
+                        <div class="h-64 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="E-Commerce"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">E-Commerce Platform</h3>
+                            <p class="text-gray-300 mb-4">Modern shopping experience with smooth animations</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-cyan-500/30 rounded-full text-sm font-medium border border-cyan-500/30">React</span>
+                                <span class="px-3 py-1 bg-purple-500/30 rounded-full text-sm font-medium border border-purple-500/30">Next.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl overflow-hidden group cursor-pointer">
+                        <div class="h-64 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Mobile App"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Mobile App Design</h3>
+                            <p class="text-gray-300 mb-4">Intuitive UI/UX for fitness tracking application</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-cyan-500/30 rounded-full text-sm font-medium border border-cyan-500/30">Figma</span>
+                                <span class="px-3 py-1 bg-purple-500/30 rounded-full text-sm font-medium border border-purple-500/30">React Native</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl overflow-hidden group cursor-pointer">
+                        <div class="h-64 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Data Dashboard"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Data Visualization</h3>
+                            <p class="text-gray-300 mb-4">Interactive dashboard with real-time analytics</p>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-cyan-500/30 rounded-full text-sm font-medium border border-cyan-500/30">D3.js</span>
+                                <span class="px-3 py-1 bg-purple-500/30 rounded-full text-sm font-medium border border-purple-500/30">Vue.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-12 text-center text-gray-400 glass">
+            <div class="text-2xl font-bold text-white mb-4">Creative3D</div>
+            <p>© 2025 Creative3D</p>
+        </footer>
+    </div>
+
+    <script>
+        // Three.js Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+        
+        // Particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1200;
+        const posArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 60;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({ size: 0.08, color: 0x00ffff, transparent: true, opacity: 0.8 });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        // Torus
+        const geometry = new THREE.TorusGeometry(3, 0.5, 16, 100);
+        const material = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true });
+        const torus = new THREE.Mesh(geometry, material);
+        scene.add(torus);
+        
+        camera.position.z = 15;
+        let mouseX = 0; let mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            torus.rotation.x += 0.005;
+            torus.rotation.y += 0.005;
+            particlesMesh.rotation.y += 0.001;
+            camera.position.x = mouseX * 2;
+            camera.position.y = mouseY * 2;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
